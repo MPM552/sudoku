@@ -298,19 +298,6 @@ const UI = (() => {
                 elements.gameBoard.appendChild(cell);
             }
         }
-
-        // Enforce square aspect ratio (fixes intermittent crunching)
-        enforceSquareGrid();
-    }
-
-    /**
-     * Force grid to maintain perfect square aspect ratio
-     */
-    function enforceSquareGrid() {
-        requestAnimationFrame(() => {
-            const width = elements.gameBoard.getBoundingClientRect().width;
-            elements.gameBoard.style.height = width + 'px';
-        });
     }
 
     /**

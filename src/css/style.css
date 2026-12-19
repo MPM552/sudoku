@@ -16,16 +16,8 @@ body {
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    padding: 20px;
-}
-
-.container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 20px;
+    min-height: 100dvh;
+    padding: clamp(10px, 2vw, 20px);
 }
 
 /* ===== Modal Styles ===== */
@@ -239,12 +231,15 @@ body {
 }
 
 /* ===== Game View ===== */
+/* One column sets the edges of the header, board and keypad. */
 .game-view {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    --section-gap: clamp(10px, 2.5vw, 20px);
+    container-type: inline-size;
     width: 100%;
-    max-width: 600px;
+    max-width: 500px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-gap);
 }
 
 .game-view.hidden {
@@ -253,16 +248,14 @@ body {
 
 /* Status Bar */
 .status-bar {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    width: 100%;
-    margin-bottom: 20px;
-    padding: 15px;
+    gap: 8px;
+    padding: 10px;
     background: white;
     border-radius: 6px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    gap: 15px;
 }
 
 .difficulty-display {
@@ -279,13 +272,20 @@ body {
 }
 
 .controls {
-    display: flex;
-    gap: 8px;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.8fr 1.15fr 1.05fr 0.85fr 1.15fr;
+    gap: 6px;
 }
 
 .control-btn {
-    padding: 8px 16px;
-    font-size: 0.9rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 2px;
+    font-size: clamp(0.75rem, 2.8vw, 0.875rem);
+    line-height: 1.15;
+    color: #333;
+    touch-action: manipulation;
     border: 1px solid #ddd;
     background: white;
     border-radius: 4px;
@@ -311,26 +311,22 @@ body {
 
 /* ===== Game Container ===== */
 .game-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
-    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-gap);
 }
 
 /* ===== Sudoku Grid ===== */
 .sudoku-grid {
     display: grid;
-    grid-template-columns: repeat(9, 1fr);
-    grid-template-rows: repeat(9, 1fr);
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
     gap: 2px;
     background: #333;
     padding: 2px;
     border: 3px solid #333;
     width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1 / 1;
-    margin: 0 auto;
+    aspect-ratio: 1;
 }
 
 .sudoku-cell {
@@ -384,16 +380,17 @@ body {
 .cell-notes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
     width: 100%;
     height: 100%;
-    padding: 2px;
+    padding: 1px;
     align-content: center;
     justify-content: center;
 }
 
 .note {
-    font-size: 0.6rem;
+    font-size: clamp(8px, 2.4vw, 11px);
+    line-height: 1;
     font-weight: normal;
     display: flex;
     align-items: center;
@@ -420,17 +417,19 @@ body {
     flex-direction: column;
     gap: 8px;
     width: 100%;
-    max-width: 500px;
 }
 
 .number-row {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
 }
 
 .number-btn {
-    padding: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    touch-action: manipulation;
     font-size: 1.1rem;
     font-weight: bold;
     border: 2px solid #ddd;
@@ -439,6 +438,8 @@ body {
     cursor: pointer;
     transition: all 0.1s;
     aspect-ratio: 1;
+    /* Share the space left after the square board, header and gaps. */
+    max-height: max(44px, (100dvh - 100cqi - 150px) / 2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -463,39 +464,7 @@ body {
 
 /* ===== Responsive Design ===== */
 
-/* Tablet: 600px - 1024px */
-@media (max-width: 768px) {
-    .status-bar {
-        flex-wrap: nowrap;
-        gap: 10px;
-    }
-
-    .controls {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .sudoku-grid {
-        max-width: 400px;
-    }
-
-    .sudoku-cell {
-        font-size: 1.1rem;
-    }
-
-    .number-btn {
-        min-height: 40px;
-        padding: 8px;
-        font-size: 0.95rem;
-    }
-}
-
-/* Mobile: < 600px */
 @media (max-width: 600px) {
-    .container {
-        padding: 10px;
-    }
-
     .modal-content {
         padding: 30px 20px;
     }
@@ -506,46 +475,25 @@ body {
     }
 
     .status-bar {
-        padding: 10px;
-        gap: 8px;
-        font-size: 0.85rem;
-        flex-wrap: nowrap;
-    }
-
-    .difficulty-display {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #555;
-        white-space: nowrap;
-    }
-
-    .timer {
-        font-size: 0.9rem;
-        font-weight: bold;
-        color: #007bff;
-        font-family: 'Courier New', monospace;
+        padding: 8px;
     }
 
     .controls {
-        display: flex;
-        gap: 6px;
+        gap: 4px;
     }
 
-    .control-btn {
-        padding: 4px 8px;
-        font-size: 0.7rem;
-        white-space: nowrap;
+    .timer {
+        font-size: 1.1rem;
     }
 
     .sudoku-grid {
-        max-width: 100%;
         gap: 1px;
         padding: 1px;
         border-width: 2px;
     }
 
     .sudoku-cell {
-        font-size: 0.9rem;
+        font-size: clamp(1rem, 4.8vw, 1.3rem);
     }
 
     .sudoku-grid > .sudoku-cell:nth-child(3n):not(:nth-child(9n)) {
@@ -557,33 +505,36 @@ body {
         border-bottom: 2px solid #333;
     }
 
+    .number-pad,
     .number-row {
         gap: 6px;
     }
+}
 
+@media (max-width: 359px) {
     .number-btn {
-        min-height: 38px;
-        padding: 6px;
-        font-size: 0.9rem;
+        max-height: max(44px, (100dvh - 100cqi - 190px) / 2);
     }
 
-    .undo-btn-pad {
-        font-size: 1.1rem;
+    .controls {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .control-btn {
+        grid-column: span 2;
+    }
+
+    .controls > :nth-child(n + 4) {
+        grid-column: span 3;
     }
 }
 
-/* Landscape orientation adjustments */
-@media (max-width: 600px) and (orientation: landscape) {
+@media (max-height: 879px) {
     .container {
-        min-height: auto;
-        padding: 5px;
+        padding: 10px;
     }
 
-    .sudoku-grid {
-        max-width: 80vh;
-    }
-
-    .number-pad {
-        max-width: 80vh;
+    .game-view {
+        --section-gap: 10px;
     }
 }
