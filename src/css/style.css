@@ -346,15 +346,15 @@ body {
     background-color: #f0f0f0;
 }
 
-.sudoku-cell.selected {
-    background-color: #cce5ff;
-    box-shadow: inset 0 0 0 2px #007bff;
-}
-
 .sudoku-cell.locked {
     background-color: #f9f9f9;
     color: #333;
     font-weight: 700;
+}
+
+.sudoku-cell.selected {
+    background-color: #cce5ff;
+    box-shadow: inset 0 0 0 2px #007bff;
 }
 
 .sudoku-cell.conflict {
@@ -367,13 +367,8 @@ body {
     box-shadow: inset 0 0 0 2px #d9534f;
 }
 
-.sudoku-cell.matching {
-    background-color: #ffffcc;
-}
-
-.sudoku-cell.matching.selected {
-    background-color: #ffff99;
-    box-shadow: inset 0 0 0 2px #007bff;
+.sudoku-cell.matching:not(.selected):not(.conflict) {
+    background-color: #ffb74d;
 }
 
 /* Notes display in cells */
